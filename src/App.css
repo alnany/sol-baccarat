@@ -1,0 +1,145 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #080818;
+  color: #e0e0e0;
+  font-family: 'Inter', system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+.app {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.logo { display: flex; align-items: center; gap: 8px; }
+.logo-icon { font-size: 24px; color: #9945FF; }
+.logo-text { font-size: 18px; letter-spacing: 1px; color: #ccc; }
+.logo-text b { color: #9945FF; }
+.balance-box {
+  display: flex; flex-direction: column; align-items: flex-end;
+  background: #12122a; border-radius: 10px; padding: 8px 14px;
+}
+.balance-label { font-size: 10px; color: #666; text-transform: uppercase; letter-spacing: 1px; }
+.balance-val { font-size: 18px; font-weight: 700; color: #14F195; }
+
+/* Price band */
+.price-band {
+  display: flex; align-items: baseline; gap: 12px;
+  background: #0d0d1f; border-radius: 12px; padding: 14px 18px;
+}
+.price-main { font-size: 32px; font-weight: 800; color: #fff; }
+.price-delta { font-size: 15px; font-weight: 600; }
+.price-delta.up { color: #14F195; }
+.price-delta.down { color: #ff4060; }
+.price-delta.flat { color: #aaa; }
+.start-price-label { font-size: 12px; color: #555; margin-left: auto; }
+
+/* Chart */
+.chart-wrap { border-radius: 12px; overflow: hidden; }
+
+/* Phase bar */
+.phase-bar {
+  display: flex; align-items: center; gap: 10px;
+  background: #0d0d1f; border-radius: 10px; padding: 10px 16px;
+}
+.phase-tag {
+  font-size: 12px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 1px; padding: 4px 10px; border-radius: 20px;
+}
+.phase-betting { background: #1a1a40; color: #9945FF; }
+.phase-locked { background: #1a2a1a; color: #14F195; }
+.phase-resolved { background: #2a1a1a; color: #ff9944; }
+.timer { font-size: 13px; color: #888; margin-left: 4px; }
+.round-num { font-size: 12px; color: #555; margin-left: auto; }
+
+/* Result banner */
+.result-banner {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 18px; border-radius: 14px; font-weight: 700;
+  animation: popIn 0.3s ease;
+}
+@keyframes popIn {
+  from { transform: scale(0.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+.result-up { background: #0a2a1a; border: 1px solid #14F19550; }
+.result-down { background: #2a0a0a; border: 1px solid #ff406050; }
+.result-flat { background: #1a1a2a; border: 1px solid #9945FF50; }
+.result-emoji { font-size: 24px; }
+.result-text { font-size: 20px; }
+.result-pct { font-size: 14px; color: #aaa; margin-left: 4px; }
+.result-payout { font-size: 16px; margin-left: auto; }
+.result-payout.win { color: #14F195; }
+.result-payout.loss { color: #ff4060; }
+
+/* Bet area */
+.bet-area {
+  background: #0d0d1f; border-radius: 14px; padding: 16px;
+  display: flex; flex-direction: column; gap: 14px;
+}
+.bet-buttons { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+.bet-btn {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  padding: 16px 8px; border-radius: 12px; border: 2px solid transparent;
+  cursor: pointer; transition: all 0.15s; font-weight: 700;
+  background: #151530;
+}
+.bet-btn:hover:not(.disabled) { transform: translateY(-2px); }
+.bet-btn.disabled { opacity: 0.4; cursor: not-allowed; }
+.bet-icon { font-size: 24px; }
+.bet-side { font-size: 14px; letter-spacing: 1px; text-transform: uppercase; }
+.bet-payout { font-size: 12px; color: #888; }
+
+.bet-up { border-color: #14F19530; }
+.bet-up:hover:not(.disabled), .bet-up.active { border-color: #14F195; background: #0a2a1a; box-shadow: 0 0 20px #14F19520; }
+.bet-up .bet-side { color: #14F195; }
+
+.bet-down { border-color: #ff406030; }
+.bet-down:hover:not(.disabled), .bet-down.active { border-color: #ff4060; background: #2a0a0a; box-shadow: 0 0 20px #ff406020; }
+.bet-down .bet-side { color: #ff4060; }
+
+.bet-flat { border-color: #9945FF30; }
+.bet-flat:hover:not(.disabled), .bet-flat.active { border-color: #9945FF; background: #1a0a2a; box-shadow: 0 0 20px #9945FF20; }
+.bet-flat .bet-side { color: #9945FF; }
+
+/* Wager chips */
+.wager-row { display: flex; align-items: center; gap: 10px; }
+.wager-label { font-size: 12px; color: #666; text-transform: uppercase; letter-spacing: 1px; white-space: nowrap; }
+.wager-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip {
+  padding: 5px 12px; border-radius: 20px; border: 1px solid #333;
+  background: #111128; color: #888; font-size: 13px; font-weight: 600; cursor: pointer;
+  transition: all 0.15s;
+}
+.chip:hover { border-color: #9945FF; color: #ccc; }
+.chip.active { border-color: #9945FF; background: #1a0a2a; color: #9945FF; }
+.chip:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* History */
+.history { background: #0d0d1f; border-radius: 12px; padding: 14px; }
+.history-title { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #555; margin-bottom: 10px; }
+.history-list { display: flex; flex-direction: column; gap: 6px; }
+.history-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 12px; border-radius: 8px; font-size: 13px;
+}
+.history-item.result-up { background: #0a1a0f; }
+.history-item.result-down { background: #1a0a0a; }
+.history-item.result-flat { background: #0f0f1a; }
+.h-round { color: #555; font-size: 11px; width: 30px; }
+.h-side { font-weight: 600; width: 70px; }
+.h-pct { color: #666; font-size: 12px; flex: 1; }
+.h-outcome { font-weight: 700; margin-left: auto; }
+.h-outcome.win { color: #14F195; }
+.h-outcome.loss { color: #ff4060; }
